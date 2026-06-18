@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema S & E - Control de Ventas e Inventarios</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-brown">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-chair me-2"></i> S & E - Distribuidora de Muebles
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#acerca">ACERCA DE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modulos">MÓDULOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">CONTACTO</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="window.open('informe.html', '_blank')">VER INFORME</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-warning btn-sm" id="btnLogin">
+                            <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center" style="height: 400px;">
+                <div class="col-lg-8">
+                    <h1 class="display-3 text-white fw-bold mb-3">Control Centralizado de Ventas e Inventarios</h1>
+                    <p class="lead text-light mb-4">Gestiona tus muebles, sincroniza tu tienda física con tu plataforma
+                        online y optimiza tu inventario en tiempo real.</p>
+                    <button class="btn btn-warning btn-lg" id="btnComenzar">
+                        <i class="fas fa-arrow-right me-2"></i> Acceder al Sistema
+                    </button>
+                    <button class="btn btn-success btn-lg" onclick="window.open('informe.html', '_blank')">
+                        <i class="fas fa-file-alt"></i> Ver Informe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Información -->
+    <section id="acerca" class="info-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Conoce Nuestro Sistema</h2>
+            <div class="row g-4">
+                <!-- Card: Historia -->
+                <div class="col-lg-4">
+                    <div class="info-card h-100">
+                        <div class="card-icon mb-3">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3 class="card-title mb-3">Nuestra Historia</h3>
+                        <p class="card-text">S & E es una distribuidora de muebles con años de experiencia, dedicada a
+                            ofrecer productos de calidad. Este sistema surge de la necesidad de modernizar nuestros
+                            procesos y brindarte la mejor experiencia.</p>
+                        <button class="btn btn-link" onclick="showModal('Historia')">Leer más...</button>
+                    </div>
+                </div>
+
+                <!-- Card: Misión -->
+                <div class="col-lg-4">
+                    <div class="info-card h-100">
+                        <div class="card-icon mb-3">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="card-title mb-3">Nuestra Misión</h3>
+                        <p class="card-text">Proporcionar un sistema web integral que simplifique la gestión de
+                            inventarios y ventas, permitiendo a nuestros clientes acceder a productos de calidad de
+                            manera rápida y confiable.</p>
+                        <button class="btn btn-link" onclick="showModal('Misión')">Leer más...</button>
+                    </div>
+                </div>
+
+                <!-- Card: Visión -->
+                <div class="col-lg-4">
+                    <div class="info-card h-100">
+                        <div class="card-icon mb-3">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="card-title mb-3">Nuestra Visión</h3>
+                        <p class="card-text">Ser la distribuidora de muebles referente en tecnología y servicio al
+                            cliente, ofreciendo muebles modernos y clásicos con diseños exclusivos de alta calidad y
+                            durabilidad.</p>
+                        <button class="btn btn-link" onclick="showModal('Visión')">Leer más...</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Módulos -->
+    <section id="modulos" class="modulos-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Módulos del Sistema</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="modulo-card">
+                        <div class="modulo-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <h4>Gestión de Productos</h4>
+                        <p>Registra, actualiza y consulta el inventario de muebles en tiempo real.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="modulo-card">
+                        <div class="modulo-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h4>Gestión de Ventas</h4>
+                        <p>Registra ventas física y virtuales con sincronización automática de inventario.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="modulo-card">
+                        <div class="modulo-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h4>Compras y Proveedores</h4>
+                        <p>Administra compras de productos y la información de proveedores.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="modulo-card">
+                        <div class="modulo-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>Reportes y Consultas</h4>
+                        <p>Genera reportes automáticos sobre ventas, inventarios y tendencias.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="modulo-card">
+                        <div class="modulo-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Gestión de Clientes</h4>
+                        <p>Administra información de clientes y su historial de compras.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="modulo-card">
+                        <div class="modulo-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h4>Seguridad y Control</h4>
+                        <p>Autenticación de usuarios y control de permisos por roles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="contacto-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">¿Preguntas?</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-card">
+                        <div class="row g-4">
+                            <div class="col-md-4 text-center">
+                                <i class="fas fa-map-marker-alt fa-2x text-warning mb-3"></i>
+                                <h5>Ubicación</h5>
+                                <p>La Paz, Bolivia<br>El Alto, Bolivia</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="fas fa-phone fa-2x text-warning mb-3"></i>
+                                <h5>Teléfono</h5>
+                                <p>+591 2 XXXXXXX<br>+591 7 XXXXXXX</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="fas fa-envelope fa-2x text-warning mb-3"></i>
+                                <h5>Correo</h5>
+                                <p>info@sye.com<br>soporte@sye.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark-brown text-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2024 Sistema S & E - Control de Ventas e Inventarios</p>
+            <p class="text-muted">Distribuidora de Muebles "S & E"</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-brown text-white">
+                    <h5 class="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <input type="text" class="form-control" id="loginUser" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Entrar</button>
+                    </form>
+                    <div class="alert alert-info mt-3">
+                        <small>
+                            <strong>Credenciales de Prueba:</strong><br>
+                            Usuario: admin | Contraseña: 123456<br>
+                            Usuario: vendedor | Contraseña: 123456
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Información -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark-brown text-white">
+                    <h5 class="modal-title" id="infoTitle">Información</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="infoContent">
+                    <!-- Contenido dinámico -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

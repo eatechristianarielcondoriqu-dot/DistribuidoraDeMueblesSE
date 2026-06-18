@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Digital - Proyecto Final S & E</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Estilos Personalizados Integrando AdminLTE y Colores del Sistema S & E */
+        :root {
+            --color-primario: #8B4513;
+            /* Marrón Corporativo Muebles */
+            --color-secundario: #FF8C00;
+            /* Naranja Transaccional */
+            --color-fondo: #f4f6f9;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Superior Personalizada */
+        .navbar-custom {
+            background-color: var(--color-primario);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+        }
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active-btn {
+            color: var(--color-secundario) !important;
+            font-weight: bold;
+        }
+
+        /* Estilo Índice AdminLTE Lateral */
+        .card-nav-adminlte {
+            border-top: 3px solid var(--color-primario);
+            box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
+            border-radius: 0.25rem;
+            background: #fff;
+            position: sticky;
+            top: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .nav-adminlte-link {
+            color: #495057;
+            padding: 8px 14px;
+            display: block;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-adminlte-link:hover {
+            background-color: rgba(139, 69, 19, 0.05);
+            color: var(--color-primario);
+            padding-left: 18px;
+        }
+
+        .nav-adminlte-link.active-btn {
+            background-color: var(--color-primario) !important;
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .nav-sub {
+            padding-left: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Estilo Tarjetas de Contenido y Secciones Dinámicas */
+        .content-section {
+            display: none;
+            /* Oculto por defecto para simular cambio de página */
+            animation: fadeInPage 0.35s ease-in-out;
+        }
+
+        .content-section.active-section {
+            display: block;
+            /* Solo se muestra la sección activa */
+        }
+
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-content-report {
+            background: #ffffff;
+            border-radius: 0.25rem;
+            box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
+            border-left: 4px solid var(--color-secundario);
+        }
+
+        .portada-card {
+            border-top: 4px solid var(--color-primario);
+            border-left: none;
+        }
+
+        /* Estilos de las imágenes del Proyecto */
+        .project-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            margin: 15px auto;
+            display: block;
+        }
+
+        .badge-module {
+            background-color: rgba(139, 69, 19, 0.1);
+            color: var(--color-primario);
+            font-weight: 600;
+        }
+
+        .table-xs {
+            font-size: 0.85rem;
+        }
+
+        .contenedor-imagenes {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            /* 1 columna por defecto */
+            gap: 15px;
+            /* Espacio entre imágenes */
+        }
+
+        .contenedor-imagenes img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Elimina espacio debajo de la imagen */
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* Pantallas pequeñas (móviles) */
+        @media (min-width: 480px) {
+            .contenedor-imagenes {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2 columnas */
+            }
+        }
+
+        /* Pantallas medianas (tablets) */
+        @media (min-width: 768px) {
+            .contenedor-imagenes {
+                grid-template-columns: repeat(3, 1fr);
+                /* 3 columnas */
+            }
+        }
+
+        /* Pantallas grandes (escritorios) */
+        @media (min-width: 1024px) {
+            .contenedor-imagenes {
+                grid-template-columns: repeat(5, 1fr);
+                /* 5 columnas */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#" onclick="showSection('portada')">
+                <i class="fas fa-boxes me-2"></i>Distribuidora "S & E"
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#topNavbar">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="topNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a href="documentos/informe-final.pdf" download="Informe-Final.pdf" class="nav-link">
+                            <i class="fas fa-file-download me-2"></i> Descargar Informe
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="btn-cap1" onclick="showSection('cap1')">Capítulo I</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="btn-cap2" onclick="showSection('cap2')">Capítulo II</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="btn-cap3" onclick="showSection('cap3')">Capítulo III</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="btn-rtm" onclick="showSection('rtm')">Matriz RTM</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+
+            <div class="col-md-3 d-none d-md-block">
+                <div class="card-nav-adminlte p-3">
+                    <div class="border-bottom pb-2 mb-3 text-center">
+                        <h6 class="fw-bold mb-0 text-uppercase text-muted small">Navegación del Proyecto</h6>
+                    </div>
+                    <nav id="indiceInforme" class="nav flex-column">
+                        <a class="nav-adminlte-link" href="#" id="side-portada" onclick="showSection('portada')">
+                            <i class="fas fa-id-card me-2"></i> Portada
+                        </a>
+
+                        <a class="nav-adminlte-link fw-bold mt-2 text-dark" href="#" id="side-cap1"
+                            onclick="showSection('cap1')">
+                            Capítulo I. Marco Introductorio
+                        </a>
+                        <div id="op-cap1" class="content-section">
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-1">1.1. Introducción</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-2">1.2. Título del Sistema</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-3">1.3. Planteamiento</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-4">1.4. Objetivos</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-5">1.5. Alcances y Taxonomía</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-5-2-1">1.5.2.1. Módulos del Sistema</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-5-3">1.5.3. Límites del Sistema</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-1-6">1.6. Justificación</a>
+                        </div>
+
+                        <a class="nav-adminlte-link fw-bold mt-2 text-dark" href="#" id="side-cap2"
+                            onclick="showSection('cap2')">
+                            Capítulo II. Marco Teórico
+                        </a>
+                        <div id="op-cap2" class="content-section">
+                            <a class="nav-adminlte-link nav-sub" href="#sec-2-1">2.1. Definiciones Enfocadas al
+                                Sistema</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-2-2">2.2. Definiciones Enfocadas a la
+                                Metodología</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-2-3">2.3. Definiciones Enfocadas al
+                                Problema</a>
+                        </div>
+                        <a class="nav-adminlte-link fw-bold mt-2 text-dark" href="#" id="side-cap3"
+                            onclick="showSection('cap3')">
+                            Capítulo III. Marco de Desarrollo
+                        </a>
+                        <div id="op-cap3" class="content-section">
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-1-1">3.1.1 Requisitos Funcionales</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-1-2">3.1.2 Priorización MoSCoW</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-1-3">3.1.3 Matriz Trazabilidad (RTM)</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-2-1">3.2.1 Casos de Uso UML</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-2-2">3.2.2 Escenario de Éxito
+                                Principal</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-2-3">3.2.3 Diagrama Entidad-Relación</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-2-4">3.2.4 Diccionario de Datos</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-3-1">3.3.1 Arquitectura en Capas</a>
+                            <a class="nav-adminlte-link nav-sub" href="#sec-3-3-2">3.3.2 Wireframes y Prototipos</a>
+                        </div>
+                        <a class="nav-adminlte-link fw-bold mt-2 text-dark" href="#" id="side-rtm"
+                            onclick="showSection('rtm')">
+                            Matriz de Trazabilidad (RTM)
+                        </a>
+
+                        <a class="nav-adminlte-link fw-bold mt-2 text-dark" href="#" id="side-biblio"
+                            onclick="showSection('biblio')">
+                            <i class="fas fa-book me-2"></i> Bibliografía
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-md-9 col-12">
+
+                <div id="sect-portada"
+                    class="content-section card card-content-report portada-card p-5 mb-4 text-center shadow-sm">
+                    <img src="img/logo.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                        style="max-width: 180px;" onerror="this.style.display='none';">
+
+                    <h2 class="fw-bold mt-2" style="color: var(--color-primario);">UNIVERSIDAD PRIVADA "FRANZ TAMAYO"
+                    </h2>
+                    <h4 class="text-muted fw-normal">FACULTAD DE INGENIERÍA</h4>
+                    <h5 class="fw-bold border-bottom pb-3 mb-4">CARRERA DE INGENIERÍA DE SISTEMAS</h5>
+
+                    <span class="badge bg-warning p-2 text-uppercase mb-3 fw-bold shadow-sm"
+                        style="color:#000;">Proyecto de Curso</span>
+
+                    <h1 class="display-6 fw-bold my-4 text-dark text-uppercase">
+                        Sistema Web de Control de Ventas e Inventarios<br>
+                        <span style="color: var(--color-secundario);">Para la Distribuidora de Muebles "S & E"</span>
+                    </h1>
+
+                    <div class="row justify-content-center text-start mt-5">
+                        <div class="col-md-6 border p-3 bg-light rounded shadow-inner">
+                            <p class="mb-2"><strong>Estudiante:</strong> Condori Quispe Christian Ariel</p>
+                            <p class="mb-2"><strong>Asignatura:</strong> Ingeniería de sistemas</p>
+                            <p class="mb-2"><strong>Docente:</strong> Ing. Javier Elvis Canqui Llusco</p>
+                            <p class="mb-0"><strong>Ubicación:</strong> El Alto - Bolivia, 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sect-cap1" class="content-section">
+                    <div id="sec-cap1" class="section-anchor mb-3 mt-4">
+                        <div class="p-2 bg-dark text-white rounded shadow-sm ps-3">
+                            <h3 class="mb-0 text-uppercase small fw-bold tracking-wide"><i
+                                    class="fas fa-folder-open me-2 text-warning"></i> 1. Capítulo I. Marco Introductorio
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div id="sec-1-1" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.1. Introducción</h4>
+                        <p class="text-justify lh-base">En la actualidad, la transformación digital impulsa a las
+                            empresas que gestionan productos físicos, como las distribuidoras de muebles, a equilibrar
+                            sus operaciones físicas con los canales virtuales. La gestión de inventarios y el registro
+                            de ventas determinan el crecimiento de cualquier organización en un mercado competitivo.</p>
+                        <p class="text-justify lh-base">La distribuidora de muebles "S & E" se encuentra en una etapa
+                            crítica de evolución operativa. La coexistencia de una tienda física y una plataforma de
+                            ventas online aisladas genera discrepancias en los niveles de stock, limitando la capacidad
+                            de respuesta ante el cliente y aumentando la carga operativa del personal debido a
+                            conciliaciones manuales con alto margen de error.</p>
+                        <p class="text-justify lh-base">El presente proyecto propone el desarrollo de un Sistema Web
+                            Centralizado de Control de Ventas e Inventarios, diseñado bajo una arquitectura web
+                            estructurada que sincroniza transacciones en tiempo real, optimizando el flujo de datos
+                            entre el almacén y los puntos de venta.</p>
+                    </div>
+
+                    <div id="sec-1-2" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.2. Título del Sistema</h4>
+                        <div class="alert alert-secondary p-3 fw-bold border-0 text-center mb-3 text-uppercase fs-5"
+                            style="background-color: #fcf8f2; color: var(--color-primario); border-left: 4px solid var(--color-primario) !important;">
+                            Sistema Web De Control De Ventas E Inventarios Para La Distribuidora De Muebles "S & E"
+                        </div>
+                        <h5 class="fw-bold text-muted mt-3"><i class="fas fa-question-circle me-2 text-warning"></i>¿Por
+                            qué del título?</h5>
+                        <p class="text-justify">El término <strong>Sistema Web</strong> identifica la naturaleza técnica
+                            de la solución accesible mediante navegadores. <strong>Control de Ventas e
+                                Inventarios</strong> define las funciones del núcleo del negocio basadas en
+                            administración de stock y sincronización transaccional. Por último, se delimita
+                            explícitamente la entidad beneficiaria: la distribuidora de muebles <strong>"S &
+                                E"</strong>.</p>
+                    </div>
+
+                    <div id="sec-1-3" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.3. Planteamiento del Problema</h4>
+                        <p class="text-justify">La falta de sincronización en tiempo real entre la tienda física y
+                            virtual de la distribuidora provoca pérdidas económicas, quiebres de stock inadvertidos y
+                            acumulación de muebles de baja rotación. Los registros manuales inducen a errores humanos y
+                            retrasos en la atención al cliente.</p>
+
+                        <div class="accordion mt-3" id="accordionPregunta">
+                            <div class="accordion-item border-0 shadow-sm">
+                                <h2 class="accordion-header" id="headingPregunta">
+                                    <button class="accordion-button bg-light fw-bold text-dark" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#collapsePregunta">
+                                        <i class="fas fa-lightbulb me-2 text-warning"></i> 1.3.1. Pregunta Esencial
+                                    </button>
+                                </h2>
+                                <div id="collapsePregunta" class="accordion-collapse collapse show"
+                                    data-bs-parent="#accordionPregunta">
+                                    <div
+                                        class="accordion-body border-start border-warning border-3 bg-white fst-italic fs-5 px-4 text-center">
+                                        "¿De qué manera se puede unificar la información de las ventas físicas y
+                                        virtuales de la distribuidora "S & E" para evitar la pérdida de clientes y el
+                                        desorden en el almacenamiento de sus muebles?"
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sec-1-4" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.4. Objetivos del Proyecto</h4>
+                        <div class="p-3 mb-3 bg-light rounded border-start border-primary border-4">
+                            <h5><strong>1.4.1. Objetivo General</strong></h5>
+                            <p class="mb-0 fs-5">Desarrollar un sistema web centralizado de control de ventas e
+                                inventarios para la distribuidora de muebles "S & E", que optimice la gestión de stock,
+                                mejore la eficiencia en los procesos de venta y garantice la seguridad y confiabilidad
+                                de la información.</p>
+                        </div>
+
+                        <h5 class="fw-bold text-dark mt-4">1.4.2. Objetivos Específicos</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex align-items-start border-0 px-0"><i
+                                    class="fas fa-check-circle text-success mt-1 me-2"></i> Automatizar el registro y
+                                control del inventario en tiempo real unificando sucursales físicas y online.</li>
+                            <li class="list-group-item d-flex align-items-start border-0 px-0"><i
+                                    class="fas fa-check-circle text-success mt-1 me-2"></i> Desarrollar una interfaz
+                                fluida e intuitiva para los roles de vendedor y administrador del sistema, que permita
+                                operar transacciones en menos de tres pasos.</li>
+                            <li class="list-group-item d-flex align-items-start border-0 px-0"><i
+                                    class="fas fa-check-circle text-success mt-1 me-2"></i> Implementar diseño
+                                responsive adaptativo a dispositivos móviles y de escritorio para facilitar la gestión
+                                descentralizada.</li>
+                            <li class="list-group-item d-flex align-items-start border-0 px-0"><i
+                                    class="fas fa-check-circle text-success mt-1 me-2"></i> Automatizar la generación de
+                                reportes detallados sobre movimientos de stock y tendencias de ventas para agilizar la
+                                toma de decisiones estratégicas.</li>
+                            <li class="list-group-item d-flex align-items-start border-0 px-0"><i
+                                    class="fas fa-check-circle text-success mt-1 me-2"></i> Reducir errores humanos
+                                mediante validación de datos y garantizar seguridad mediante control de accesos por
+                                roles.</li>
+                        </ul>
+                    </div>
+
+                    <div id="sec-1-5" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.5. Alcances y Taxonomía</h4>
+                        <p class="text-justify">El proyecto se clasifica formalmente como un <strong>Sistema de
+                                Procesamiento de Transacciones (TPS)</strong> para el registro diario de ventas y
+                            compras, combinado con elementos de un <strong>Sistema de Información Administrativa
+                                (MIS)</strong> debido a su capacidad analítica integrada para generar reportes
+                            automatizados de inventarios y estadísticas útiles a la gerencia.</p>
+                    </div>
+
+                    <div id="sec-1-5-2-1" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.5.2.1. Módulos del Sistema Detallados
+                        </h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded bg-light text-center fw-bold shadow-sm"><i
+                                        class="fas fa-boxes text-brown fa-2x mb-2 d-block"></i> Productos e Inventarios
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded bg-light text-center fw-bold shadow-sm"><i
+                                        class="fas fa-cash-register text-orange fa-2x mb-2 d-block"></i> Gestión de
+                                    Ventas (Física/Online)</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded bg-light text-center fw-bold shadow-sm"><i
+                                        class="fas fa-truck text-dark fa-2x mb-2 d-block"></i> Compras y Proveedores
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded bg-light text-center fw-bold shadow-sm"><i
+                                        class="fas fa-chart-line text-success fa-2x mb-2 d-block"></i> Reportes y
+                                    Estadísticas</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded bg-light text-center fw-bold shadow-sm"><i
+                                        class="fas fa-users-cog text-primary fa-2x mb-2 d-block"></i> Usuarios,
+                                    Autenticación y Roles</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sec-1-5-3" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.5.3. Límites del Sistema</h4>
+                        <ul>
+                            <li>No incluye facturación legal ni enlaces directos automatizados con el sistema de
+                                impuestos nacionales de Bolivia.</li>
+                            <li>No procesa pasarelas directas bancarias de crédito (Tarjetas/Gateways); el registro de
+                                métodos de pago es únicamente referencial e informativo para caja.</li>
+                            <li>Excluye la planificación logística avanzada de camiones, despacho domiciliario externo y
+                                ruteo GPS de entregas de muebles.</li>
+                        </ul>
+                    </div>
+
+                    <div id="sec-1-6" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">1.6. Justificación</h4>
+                        <p class="text-justify"><strong>Técnica:</strong> Saca a la empresa de entornos vulnerables
+                            propensos a fallas (como hojas de cálculo manuales dispersas) y la traslada a una base de
+                            datos relacional robusta bajo arquitectura estructurada. <br><strong>Económica:</strong>
+                            Reduce pérdidas financieras provocadas por desajustes de stock, sobrealmacenamiento de
+                            artículos de baja rotación o quiebres inadvertidos, optimizando los tiempos del personal de
+                            la distribuidora.</p>
+                    </div>
+                </div>
+
+                <div id="sect-cap2" class="content-section">
+                    <div id="sec-cap2" class="section-anchor mb-3 mt-4">
+                        <div class="p-2 bg-dark text-white rounded shadow-sm ps-3">
+                            <h3 class="mb-0 text-uppercase small fw-bold tracking-wide"><i
+                                    class="fas fa-book me-2 text-warning"></i> 2. Capítulo II. Marco Teórico</h3>
+                        </div>
+                    </div>
+
+                    <div id="sec-2-1" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">2.1. Definiciones Enfocadas al Sistema
+                        </h4>
+
+                        <div id="sec-2-1-1" class="mb-3">
+                            <h6><strong>2.1.1. Sistema Web</strong></h6>
+                            <p class="text-justify">En el ámbito de la ingeniería de software, un sistema web se define
+                                como un conjunto de aplicaciones y servicios que operan sobre la infraestructura de
+                                internet o una red interna, permitiendo a los usuarios interactuar con información
+                                mediante un navegador web sin necesidad de instalar software adicional en sus
+                                dispositivos. Estos sistemas forman parte de las aplicaciones modernas basadas en
+                                arquitectura cliente-servidor, donde el procesamiento se distribuye entre el servidor
+                                que gestiona la lógica y los datos, y el cliente que se encarga de la interacción con el
+                                usuario. Además, permiten centralizar la información y facilitar el acceso desde
+                                diferentes ubicaciones, mejorando la eficiencia en la gestión de procesos
+                                organizacionales.</p>
+                            <img src="img/sweb.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                                style="max-width: 380px;" onerror="this.style.display='none';">
+                        </div>
+
+                        <div id="sec-2-1-1-1" class="mb-3 ps-3 border-start">
+                            <h6><strong>2.1.1.1. Importancia del Sistema Web</strong></h6>
+                            <p class="text-justify">La importancia de un sistema web radica en su capacidad para
+                                centralizar la información, optimizar procesos y facilitar el acceso a servicios desde
+                                cualquier lugar con conexión a internet, lo que mejora significativamente la eficiencia
+                                en la gestión organizacional. Estos sistemas permiten la interacción en tiempo real
+                                entre usuarios y plataformas, favoreciendo la comunicación, el control y la toma de
+                                decisiones basada en datos actualizados. Asimismo, al no depender de instalaciones
+                                locales y ser compatibles con distintos dispositivos, los sistemas web promueven la
+                                accesibilidad, la escalabilidad y la reducción de costos operativos, convirtiéndose en
+                                herramientas fundamentales dentro de la transformación digital de las instituciones.</p>
+                        </div>
+
+                        <div id="sec-2-1-2" class="mb-3">
+                            <h6><strong>2.1.2. Sistema de Control</strong></h6>
+                            <p class="text-justify">En el ámbito de la ingeniería de sistemas, un sistema de control se
+                                define como un conjunto de elementos interrelacionados que permiten regular, dirigir y
+                                supervisar el comportamiento de un proceso con el objetivo de cumplir metas específicas.
+                                Estos sistemas funcionan mediante la recopilación de información, su procesamiento y la
+                                generación de acciones correctivas cuando es necesario, lo que permite mantener el
+                                funcionamiento dentro de parámetros establecidos. De esta manera, los sistemas de
+                                control se convierten en herramientas fundamentales para la automatización y
+                                optimización de procesos en diferentes contextos organizacionales.</p>
+                        </div>
+
+                        <div id="sec-2-1-3" class="mb-3">
+                            <h6><strong>2.1.3. Sistemas de Información</strong></h6>
+                            <p class="text-justify">Un sistema de información es un conjunto de elementos
+                                interrelacionados que permiten recopilar, procesar, almacenar y distribuir información
+                                con el objetivo de apoyar la toma de decisiones y el control dentro de una organización.
+                                Estos sistemas integran componentes como hardware, software, datos, procedimientos y
+                                personas, permitiendo transformar datos en información útil para mejorar la eficiencia
+                                en la gestión. Como elementos principales se consideran los siguientes:</p>
+                            <ul class="text-justify">
+                                <li><strong>Hardware:</strong> Equipos informáticos.</li>
+                                <li><strong>Software:</strong> Programas y aplicaciones.</li>
+                                <li><strong>Datos:</strong> Información procesada.</li>
+                                <li><strong>Procedimientos:</strong> Reglas y procesos.</li>
+                                <li><strong>Personas:</strong> Usuarios y administradores del sistema.</li>
+                            </ul>
+                        </div>
+
+                        <div id="sec-2-1-4" class="mb-3">
+                            <h6><strong>2.1.4. Sistemas de Gestión de Inventarios</strong></h6>
+                            <p class="text-justify">Un Sistema de Gestión de Inventarios es una solución tecnológica y
+                                una infraestructura de software orientada a la administración, supervisión y control
+                                automatizado del flujo de bienes comerciales y existencias dentro de una organización.
+                                Su propósito fundamental es optimizar la cadena de suministro mediante el rastreo en
+                                tiempo real del ciclo de vida de los productos, abarcando desde el proceso de
+                                adquisición y abastecimiento con proveedores hasta la salida definitiva por concepto de
+                                ventas.</p>
+                        </div>
+
+                        <div id="sec-2-1-5" class="mb-3">
+                            <h6><strong>2.1.5. Taxonomía</strong></h6>
+                            <p class="text-justify"><strong>Según Roger S. Pressman:</strong> La taxonomía en ingeniería
+                                de software puede entenderse como una clasificación estructurada y jerárquica de los
+                                elementos que conforman una solución tecnológica, permitiendo organizar los componentes,
+                                procesos, métodos y herramientas involucrados en el desarrollo de un sistema. Esta
+                                clasificación facilita la comprensión integral del proyecto, mejora la gestión de los
+                                requisitos y permite establecer relaciones claras entre los diferentes elementos que
+                                intervienen en la construcción de una solución informática.</p>
+                            <p class="text-justify"><strong>Según Ian Sommerville:</strong> Sostiene que una taxonomía
+                                técnica constituye una forma de organizar y categorizar los componentes de un sistema de
+                                software según su función, nivel de abstracción o responsabilidad dentro de la
+                                arquitectura. Esta organización permite identificar de manera ordenada los subsistemas,
+                                módulos, tecnologías y procesos utilizados, contribuyendo a una mejor planificación,
+                                mantenimiento y evolución del software durante todo su ciclo de vida.</p>
+                        </div>
+
+                        <div id="sec-2-1-5-1" class="mb-3 ps-3 border-start">
+                            <h6><strong>2.1.5.1. Técnicas de la Solución Basadas en Pressman</strong></h6>
+                            <p class="text-justify">Según Pressman (2014), el desarrollo de una solución informática
+                                debe apoyarse en técnicas de ingeniería de software que permitan garantizar la calidad y
+                                el cumplimiento de los requisitos:</p>
+                            <ul class="text-justify">
+                                <li><strong>Análisis de requisitos:</strong> Mediante el cual se identifican las
+                                    necesidades de los usuarios y se definen las funcionalidades que deberá cumplir el
+                                    sistema. Esta técnica constituye la base para la construcción de soluciones
+                                    alineadas con los objetivos organizacionales.</li>
+                                <li><strong>Diseño modular:</strong> Consiste en dividir el sistema en componentes o
+                                    módulos independientes que faciliten el desarrollo, mantenimiento y reutilización
+                                    del software. Permite organizar funcionalidades como asistencia, calificaciones,
+                                    permisos y notificaciones en módulos específicos que interactúan de manera
+                                    eficiente.</li>
+                                <li><strong>Validación y verificación del software:</strong> Orientada a comprobar que
+                                    el sistema desarrollado cumple con los requisitos definidos y funciona correctamente
+                                    en distintos escenarios. Incluye pruebas funcionales, de integración y de
+                                    aceptación.</li>
+                            </ul>
+                        </div>
+
+                        <div id="sec-2-1-5-2" class="mb-3 ps-3 border-start">
+                            <h6><strong>2.1.5.2. Técnicas de la Solución Basadas en Sommerville</strong></h6>
+                            <p class="text-justify">Según Sommerville (2018), una solución informática moderna debe
+                                apoyarse en técnicas de ingeniería orientadas a la construcción de sistemas robustos y
+                                escalables:</p>
+                            <ul class="text-justify">
+                                <li><strong>Ingeniería de requisitos:</strong> Permite recopilar, analizar, documentar y
+                                    gestionar las necesidades de los usuarios durante todo el ciclo de desarrollo,
+                                    asegurando que el sistema responda a las expectativas.</li>
+                                <li><strong>Arquitectura basada en componentes:</strong> Consiste en estructurar el
+                                    software mediante elementos independientes que pueden desarrollarse, probarse y
+                                    mantenerse por separado, favoreciendo la escalabilidad.</li>
+                                <li><strong>Desarrollo incremental:</strong> Técnica mediante la cual el sistema se
+                                    construye y entrega en etapas sucesivas. Cada incremento incorpora nuevas
+                                    funcionalidades y mejoras, permitiendo obtener retroalimentación constante y reducir
+                                    riesgos.</li>
+                            </ul>
+                        </div>
+
+                        <div id="sec-2-1-5-3" class="mb-3 ps-3 border-start">
+                            <h6><strong>2.1.5.3. Taxonomía Técnica de la Solución Propuesta</strong></h6>
+                            <p class="text-justify">Según los principios planteados por Pressman y Sommerville, la
+                                solución se clasifica en cinco niveles principales:</p>
+                            <ul class="text-justify">
+                                <li><strong>Capa de presentación:</strong> Encargada de la interacción con los usuarios
+                                    mediante interfaces web.</li>
+                                <li><strong>Capa lógica o de negocio:</strong> Responsable del procesamiento de reglas
+                                    académicas y administrativas.</li>
+                                <li><strong>Capa de datos:</strong> Destinada al almacenamiento y gestión de la
+                                    información en bases de datos.</li>
+                                <li><strong>Capa de inteligencia artificial:</strong> Orientada al análisis y
+                                    automatización de procesos mediante algoritmos de aprendizaje profundo.</li>
+                                <li><strong>Capa de infraestructura:</strong> Conformada por servidores, servicios de
+                                    red y mecanismos de seguridad que garantizan la disponibilidad del sistema.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="sec-2-2" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">2.2. Definiciones Enfocadas a la
+                            Metodología</h4>
+
+                        <div id="sec-2-2-1" class="mb-3">
+                            <h6><strong>2.2.1. Metodología De Desarrollo Ágil</strong></h6>
+                            <p class="text-justify">Los procesos ágiles de desarrollo de software intentan evitar los
+                                tortuosos y burocráticos caminos de las metodologías tradicionales enfocándose en la
+                                gente y los resultados. Es un marco de trabajo de la ingeniería de software que promueve
+                                iteraciones a lo largo de todo el ciclo de vida. El software desarrollado en una unidad
+                                de tiempo se llama iteración (con una duración de una a cuatro semanas), incluyendo las
+                                fases de planificación, análisis de requerimientos, de diseño, codificación, revisión y
+                                documentación. La meta es tener un demo sin errores al final de cada ciclo para evaluar
+                                nuevamente las prioridades.</p>
+                        </div>
+
+                        <div id="sec-2-2-1-1" class="mb-3 ps-3 border-start">
+                            <h6><strong>2.2.1.1. Principios Ágiles</strong></h6>
+                            <ul class="text-justify">
+                                <li>Nuestra principal prioridad es satisfacer al cliente a través de la entrega temprana
+                                    y continua de software de valor.</li>
+                                <li>Son bienvenidos los requisitos cambiantes, incluso si llegan tarde al desarrollo,
+                                    como ventaja competitiva para el cliente.</li>
+                                <li>Entregar con frecuencia software que funcione, con preferencia en los periodos más
+                                    breves posibles (de semanas a meses).</li>
+                                <li>Las personas del negocio y los desarrolladores deben trabajar juntos de forma
+                                    cotidiana a través del proyecto.</li>
+                                <li>La forma más eficiente y efectiva de comunicar información dentro de un equipo es
+                                    mediante la conversación cara a cara.</li>
+                                <li>El software que funciona es la principal medida del progreso.</li>
+                                <li>Los procesos ágiles promueven el desarrollo sostenido, manteniendo un ritmo
+                                    constante de forma indefinida.</li>
+                                <li>La simplicidad como arte de maximizar la cantidad de trabajo que no se hace, es
+                                    esencial.</li>
+                                <li>Las mejores arquitecturas, requisitos y diseños emergen de equipos que se
+                                    autoorganizan.</li>
+                            </ul>
+                        </div>
+
+                        <div id="sec-2-2-2" class="mb-3">
+                            <h6><strong>2.2.2. Metodología SCRUM</strong></h6>
+                            <p class="text-justify">Scrum es un marco de trabajo de procesos usado para gestionar el
+                                desarrollo de productos complejos. No es un proceso o una técnica rígida para construir
+                                productos; en lugar de eso, es un marco dentro del cual se pueden emplear varias
+                                técnicas y procesos. Muestra la eficacia relativa de las prácticas de gestión y
+                                desarrollo para la mejora continua. Consiste en Equipos Scrum, roles, eventos,
+                                artefactos y reglas asociadas que gobiernan sus relaciones e interacciones.</p>
+                            <img src="img/Mscrum.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                                style="max-width: 380px;" onerror="this.style.display='none';">
+                        </div>
+
+                        <div id="sec-2-2-3" class="mb-3">
+                            <h6><strong>2.2.3. Metodología UML</strong></h6>
+                            <p class="text-justify">El Lenguaje Unificado de Modelado (UML) es una metodología estándar
+                                utilizada en ingeniería de software para representar visualmente la estructura y el
+                                comportamiento de un sistema. Permite describir sistemas complejos mediante diagramas
+                                que facilitan la comunicación entre analistas, diseñadores y desarrolladores.
+                                Proporciona notaciones gráficas para modelar desde las perspectivas funcional,
+                                estructural y dinámica, independientemente del enfoque metodológico adoptado (ágil o
+                                tradicional).</p>
+                        </div>
+
+                        <div id="sec-2-2-3-1" class="mb-3 ps-3 border-start">
+                            <h6><strong>2.2.3.1. Diagrama de Casos de Uso</strong></h6>
+                            <p class="text-justify">Representa las funcionalidades del sistema desde la perspectiva del
+                                usuario final, identificando los actores que interactúan con el sistema y las acciones
+                                que pueden realizar. Permite comprender los requisitos funcionales y el alcance inicial
+                                del sistema.</p>
+                            <p class="text-justify"><strong>Escenarios de Éxito:</strong> Descripción secuencial y
+                                textual del flujo óptimo de un caso de uso principal.</p>
+                            <img src="img/casoU-e.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                                style="max-width: 380px;" onerror="this.style.display='none';">
+
+                        </div>
+
+                        <div id="sec-2-2-4" class="mb-3">
+                            <h6><strong>2.2.4. Ingeniería de Requisitos</strong></h6>
+                            <p class="text-justify">Disciplina encargada de identificar, analizar, documentar, validar y
+                                gestionar las necesidades, expectativas y restricciones de los usuarios y de la
+                                organización. Sirve como base para el diseño, desarrollo, pruebas e implementación de la
+                                solución técnica.</p>
+                            <ul class="text-justify">
+                                <li><strong>Requisitos Funcionales (RF):</strong> Definición de los servicios esenciales
+                                    que el sistema debe proveer.</li>
+                                <li><strong>Requisitos No Funcionales (RNF):</strong> Definición de las características,
+                                    propiedades y restricciones del sistema (seguridad, rendimiento, adaptabilidad).
+                                </li>
+                                <li><strong>Metodología MoSCoW:</strong> Técnica de priorización de requisitos para la
+                                    gestión ágil del alcance (Must, Should, Could, Won't).</li>
+                            </ul>
+                        </div>
+
+                        <div id="sec-2-2-5" class="mb-3">
+                            <h6><strong>2.2.5. Diagrama Entidad Relación (DER)</strong></h6>
+                            <p class="text-justify">Representación gráfica utilizada en el diseño de bases de datos para
+                                modelar la estructura de la información de un sistema. Permite identificar las
+                                entidades, sus atributos y las relaciones existentes entre ellas, asegurando una
+                                estructura coherente y eficiente antes de su implementación física.</p>
+                            <p class="text-justify"><strong>Cardinalidad:</strong> Concepto de las relaciones numéricas
+                                entre entidades del negocio (1:N, N:1).</p>
+                            <img src="img/e-r.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                                style="max-width: 380px;" onerror="this.style.display='none';">
+                        </div>
+                    </div>
+
+                    <div id="sec-2-3" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">2.3. Definiciones Enfocadas al Problema
+                        </h4>
+
+                        <div id="sec-2-3-1" class="mb-3">
+                            <h6><strong>2.3.1. Glosario Técnico</strong></h6>
+                            <p class="text-justify">Se refiere al conjunto de términos, conceptos y expresiones
+                                utilizados dentro del contexto del sistema y del negocio que permiten comprender de
+                                manera clara los procesos relacionados con la gestión de ventas e inventarios. Facilita
+                                la interpretación de elementos como productos, stock, ventas, compras, proveedores,
+                                clientes, reportes y usuarios, estableciendo un lenguaje común.</p>
+                        </div>
+
+                        <div id="sec-2-3-2" class="mb-3">
+                            <h6><strong>2.3.2. Reglas de Negocio</strong></h6>
+                            <p class="text-justify">Son las normas, políticas y condiciones que determinan el
+                                funcionamiento de los procesos comerciales dentro de la distribuidora. Estas reglas
+                                establecen cómo deben registrarse las ventas, actualizarse los inventarios, gestionar
+                                las compras, controlar el acceso de los usuarios y garantizar la integridad de la
+                                información.</p>
+                        </div>
+
+                        <div id="sec-2-3-3" class="mb-3">
+                            <h6><strong>2.3.3. Control de Inventario</strong></h6>
+                            <p class="text-justify">Proceso mediante el cual se registra, supervisa y actualiza la
+                                cantidad de muebles disponibles dentro de la distribuidora. Un control inadecuado puede
+                                generar pérdidas económicas debido a la falta de productos para la venta o al exceso de
+                                stock almacenado.</p>
+                        </div>
+
+                        <div id="sec-2-3-4" class="mb-3">
+                            <h6><strong>2.3.4. Sincronización de Información</strong></h6>
+                            <p class="text-justify">Consiste en mantener actualizados y coherentes los datos registrados
+                                en la tienda física y en la plataforma online. La ausencia de sincronización provoca
+                                diferencias en las existencias registradas, generando errores en las ventas y
+                                dificultades para la toma de decisiones.</p>
+                        </div>
+
+                        <div id="sec-2-3-5" class="mb-3">
+                            <h6><strong>2.3.5. Gestión de Ventas</strong></h6>
+                            <p class="text-justify">Conjunto de actividades relacionadas con el registro, seguimiento y
+                                control de las transacciones realizadas por la distribuidora. Una gestión eficiente
+                                permite conocer el comportamiento comercial del negocio y mantener actualizada la
+                                información del inventario.</p>
+                        </div>
+
+                        <div id="sec-2-3-6" class="mb-3">
+                            <h6><strong>2.3.6. Stock Disponible</strong></h6>
+                            <p class="text-justify">Cantidad real de productos existentes para su comercialización.
+                                Mantener información precisa sobre el stock permite evitar ventas de productos
+                                inexistentes y mejora la atención al cliente.</p>
+                        </div>
+
+                        <div id="sec-2-3-7" class="mb-3">
+                            <h6><strong>2.3.7. Centralización de Información</strong></h6>
+                            <p class="text-justify">Consiste en almacenar toda la información comercial y operativa en
+                                un único sistema. Esto evita la dispersión de datos, reduce inconsistencias y facilita
+                                el acceso a información actualizada para todos los usuarios autorizados.</p>
+                        </div>
+
+                        <div id="sec-2-3-8" class="mb-3">
+                            <h6><strong>2.3.8. Toma de Decisiones</strong></h6>
+                            <p class="text-justify">Proceso mediante el cual los responsables de la distribuidora
+                                analizan información sobre ventas, inventarios y movimientos comerciales para definir
+                                acciones que mejoren el rendimiento del negocio. Una información precisa y actualizada
+                                contribuye a decisiones más efectivas.</p>
+                        </div>
+
+                        <div id="sec-2-3-9" class="mb-3">
+                            <h6><strong>2.3.9. Automatización de Procesos</strong></h6>
+                            <p class="text-justify">Aplicación de herramientas informáticas para realizar tareas que
+                                anteriormente se ejecutaban de forma manual. La automatización reduce errores humanos,
+                                optimiza tiempos de trabajo y mejora la eficiencia operativa de la distribuidora.</p>
+                        </div>
+
+                        <div id="sec-2-3-10" class="mb-3">
+                            <h6><strong>2.3.10. Control de Acceso</strong></h6>
+                            <p class="text-justify">Mecanismo que permite restringir el uso de determinadas
+                                funcionalidades del sistema según el rol de cada usuario. Su finalidad es proteger la
+                                información sensible y garantizar la seguridad de las operaciones realizadas dentro del
+                                sistema.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sect-cap3" class="content-section">
+                    <div id="sec-cap3" class="section-anchor mb-3 mt-4">
+                        <div class="p-2 bg-dark text-white rounded shadow-sm ps-3">
+                            <h3 class="mb-0 text-uppercase small fw-bold tracking-wide"><i
+                                    class="fas fa-laptop-code me-2 text-warning"></i> 3. Capítulo III. Marco de
+                                Ingeniería y Desarrollo</h3>
+                        </div>
+                    </div>
+
+                    <div id="sec-3-1-1" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.1.1. Especificación de Requisitos</h4>
+                        <h6 class="fw-bold text-primary">Requisitos Funcionales (RF)</h6>
+                        <ul class="list-group list-group-flush mb-3 table-xs">
+                            <li class="list-group-item"><strong>RF-01:</strong> El sistema debe permitir registrar
+                                nuevos productos dentro del inventario.</li>
+                            <li class="list-group-item"><strong>RF-02:</strong> El sistema debe permitir actualizar la
+                                información de productos registrados.</li>
+                            <li class="list-group-item"><strong>RF-03:</strong> El sistema debe permitir consultar la
+                                disponibilidad y cantidad de productos en stock.</li>
+                            <li class="list-group-item"><strong>RF-04:</strong> El sistema debe gestionar ventas físicas
+                                y virtuales sincronizando automáticamente el inventario en tiempo real.</li>
+                            <li class="list-group-item"><strong>RF-05:</strong> El sistema debe generar comprobantes
+                                digitales de las ventas realizadas.</li>
+                            <li class="list-group-item"><strong>RF-06:</strong> El sistema debe permitir registrar
+                                compras realizadas a proveedores.</li>
+                            <li class="list-group-item"><strong>RF-07:</strong> El sistema debe administrar la
+                                información de los proveedores registrados.</li>
+                            <li class="list-group-item"><strong>RF-08:</strong> El sistema debe generar reportes
+                                automáticos sobre ventas e inventarios.</li>
+                            <li class="list-group-item"><strong>RF-09:</strong> El sistema debe permitir el acceso
+                                seguro mediante autenticación de usuarios.</li>
+                            <li class="list-group-item"><strong>RF-10:</strong> El sistema debe controlar permisos de
+                                acceso mediante roles de usuario.</li>
+                        </ul>
+                        <h6 class="fw-bold text-primary">Requisitos No Funcionales (RNF)</h6>
+                        <ul class="list-group list-group-flush table-xs">
+                            <li class="list-group-item"><strong>RNF-01:</strong> El sistema debe restringir el acceso
+                                mediante autenticación de usuarios y control de roles.</li>
+                            <li class="list-group-item"><strong>RNF-02:</strong> El sistema debe funcionar correctamente
+                                en computadoras, tablets y dispositivos móviles mediante diseño responsive adaptativo en
+                                navegadores modernos.</li>
+                        </ul>
+                    </div>
+
+                    <div id="sec-3-1-2" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.1.2. Matriz de Priorización MoSCoW</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped table-xs text-center">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Tipo de Requisito</th>
+                                        <th>Nombre / Descripción</th>
+                                        <th>Prioridad MoSCoW</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RF-01</td>
+                                        <td>Funcional</td>
+                                        <td>Registrar nuevos productos en inventario</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-02</td>
+                                        <td>Funcional</td>
+                                        <td>Actualizar información de productos</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-03</td>
+                                        <td>Funcional</td>
+                                        <td>Consultar disponibilidad y stock</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-04</td>
+                                        <td>Funcional</td>
+                                        <td>Gestionar ventas físicas/virtuales sincronizadas</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-05</td>
+                                        <td>Funcional</td>
+                                        <td>Generar comprobantes digitales de venta</td>
+                                        <td><span class="badge bg-primary">Should Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-06</td>
+                                        <td>Funcional</td>
+                                        <td>Registrar compras a proveedores</td>
+                                        <td><span class="badge bg-primary">Should Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-07</td>
+                                        <td>Funcional</td>
+                                        <td>Administrar información de proveedores</td>
+                                        <td><span class="badge bg-primary">Should Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-08</td>
+                                        <td>Funcional</td>
+                                        <td>Generar reportes automáticos de control</td>
+                                        <td><span class="badge bg-info">Could Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-09</td>
+                                        <td>Funcional</td>
+                                        <td>Autenticación y acceso seguro</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-10</td>
+                                        <td>Funcional</td>
+                                        <td>Control de permisos por roles</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RNF-01</td>
+                                        <td>No Funcional</td>
+                                        <td>Seguridad y control de accesos restringidos</td>
+                                        <td><span class="badge bg-danger">Must Have</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RNF-02</td>
+                                        <td>No Funcional</td>
+                                        <td>Compatibilidad móvil e interfaz responsive</td>
+                                        <td><span class="badge bg-primary">Should Have</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="sec-3-1-3" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.1.3. Matriz de Trazabilidad de
+                            Requisitos (RTM)</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped table-xs">
+                                <thead class="table-dark text-center">
+                                    <tr style="width: 25%;">
+                                        <th>Objetivo Específico</th>
+                                        <th>Req. Funcional</th>
+                                        <th>Caso de Uso</th>
+                                        <th>Entidad DER</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="4" class="align-middle fw-bold bg-light">Automatizar el registro y
+                                            control del inventario en tiempo real, integrando ventas físicas y la tienda
+                                            online.</td>
+                                        <td>RF-01: Registrar nuevos productos</td>
+                                        <td>Registrar producto</td>
+                                        <td>Producto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-02: Actualizar información</td>
+                                        <td>Actualizar producto</td>
+                                        <td>Producto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-03: Consultar stock disponible</td>
+                                        <td>Consultar inventario</td>
+                                        <td>Producto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-04: Sincronizar ventas e inventario</td>
+                                        <td>Gestionar ventas e inventario</td>
+                                        <td>Venta, Detalle_Venta, Producto</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="align-middle fw-bold bg-light">Interfaz intuitiva en menos de tres
+                                            pasos.</td>
+                                        <td>RF-05: Generar comprobantes digitales</td>
+                                        <td>Generar comprobante</td>
+                                        <td>Venta, Cliente</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="align-middle fw-bold bg-light">Diseño responsive adaptativo.</td>
+                                        <td>RF-09: Acceso seguro autenticado</td>
+                                        <td>Iniciar sesión</td>
+                                        <td>Usuario, Rol</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="align-middle fw-bold bg-light">Automatizar reportes para toma de
+                                            decisiones.</td>
+                                        <td>RF-08: Generación automática de reportes</td>
+                                        <td>Generar reportes</td>
+                                        <td>Venta, Compra, Producto</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="2" class="align-middle fw-bold bg-light">Reducir errores humanos y
+                                            validar datos con proveedores.</td>
+                                        <td>RF-06: Registrar compras a proveedores</td>
+                                        <td>Registrar compra</td>
+                                        <td>Compra, Detalle_Compra, Proveedor</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-07: Administrar proveedores</td>
+                                        <td>Gestionar proveedores</td>
+                                        <td>Proveedor</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="align-middle fw-bold bg-light">Garantizar seguridad por roles.</td>
+                                        <td>RF-10: Control de permisos por roles</td>
+                                        <td>Gestionar roles de usuario</td>
+                                        <td>Usuario, Rol</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="sec-3-2-1" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.2.1. Modelado de Casos de Uso UML</h4>
+                        <p class="text-justify text-muted">A continuación se describen los límites de interacción de los
+                            actores en relación a los módulos de software construidos:</p>
+                        <div class="row table-xs text-start">
+                            <div class="col-md-6 border-end">
+                                <p><strong>• RF–01 Registrar producto:</strong> Permite al Administrador dar de alta
+                                    muebles ingresando categoría, descripción, precio y stock. Modifica de forma directa
+                                    la persistencia de la base de datos.</p>
+                                <p><strong>• RF–02 Actualizar producto:</strong> Modifica atributos de muebles
+                                    registrados previamente en el inventario para reflejar fluctuaciones de precios o
+                                    descripciones.</p>
+                                <p><strong>• RF–03 Consultar inventario:</strong> Permite a Vendedores y Administradores
+                                    visualizar stocks en tiempo real antes de concretar una transacción o efectuar
+                                    adquisiciones.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>• RF–04 Gestionar ventas e inventario:</strong> <span
+                                        class="badge bg-warning text-dark">Caso de Uso Principal</span>. Interconecta
+                                    ventas físicas y virtuales de la distribuidora "S & E". Al confirmarse la operación,
+                                    descuenta de forma automatizada las existencias y lanza el disparador para generar
+                                    el comprobante.</p>
+                                <p><strong>• RF–05 al RF–10 (Módulos de Soporte):</strong> Involucran los accesos
+                                    protegidos mediante encriptación (Login), control de roles asignados, registros de
+                                    insumos mediante compras directas a proveedores y la salida de reportes analíticos
+                                    para gerencia.</p>
+                            </div>
+                        </div>
+                        <div class="contenedor-imagenes">
+                            <img src="img/c1.JPG" alt="Imagen 1">
+                            <img src="img/c2.JPG" alt="Imagen 2">
+                            <img src="img/c3.JPG" alt="Imagen 3">
+                            <img src="img/c4.JPG" alt="Imagen 4">
+                            <img src="img/c5.JPG" alt="Imagen 5">
+                            <img src="img/c6.JPG" alt="Imagen 6">
+                            <img src="img/c7.JPG" alt="Imagen 7">
+                            <img src="img/c8.JPG" alt="Imagen 8">
+                            <img src="img/c9.JPG" alt="Imagen 9">
+                            <img src="img/c10.JPG" alt="Imagen 10">
+                        </div>
+                    </div>
+
+                    <div id="sec-3-2-2" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.2.2. Escenario de Éxito para el Caso de
+                            Uso Principal</h4>
+                        <table class="table table-bordered table-xs bg-light">
+                            <tr>
+                                <th class="table-dark" style="width: 30%;">Nombre Caso Uso:</th>
+                                <td>Gestionar ventas e inventario</td>
+                            </tr>
+                            <tr>
+                                <th class="table-dark">Objetivo:</th>
+                                <td>Permitir el registro de ventas y la actualización automatizada de stock en tiempo
+                                    real dentro de "S & E".</td>
+                            </tr>
+                            <tr>
+                                <th class="table-dark">Actores:</th>
+                                <td>Vendedor (Principal), Administrador, Cliente (Secundarios)</td>
+                            </tr>
+                            <tr>
+                                <th class="table-dark">Precondiciones:</th>
+                                <td>Usuario autenticado en sesión activa; productos previamente inicializados en
+                                    inventario.</td>
+                            </tr>
+                            <tr>
+                                <th class="table-dark">Postcondiciones:</th>
+                                <td>Transacción registrada, stock decrementado en tiempo real y comprobante digital
+                                    emitido.</td>
+                            </tr>
+                        </table>
+
+                        <h6 class="fw-bold mt-3 text-secondary text-uppercase small">Flujo de Pasos Secuenciales del
+                            Escenario Óptimo</h6>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-xs">
+                                <thead class="bg-secondary text-white text-center">
+                                    <tr>
+                                        <th style="width: 10%;">Paso</th>
+                                        <th style="width: 45%;">Acción del Actor</th>
+                                        <th style="width: 45%;">Respuesta del Sistema</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center">1</td>
+                                        <td>El vendedor inicia sesión con credenciales válidas.</td>
+                                        <td>Valida accesos en la base de datos y despliega el módulo transaccional.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">2</td>
+                                        <td>El cliente solicita la adquisición de un artículo.</td>
+                                        <td>Habilita la consola interactiva del punto de venta.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">3</td>
+                                        <td>El vendedor busca el mueble en el catálogo digital.</td>
+                                        <td>Muestra la disponibilidad real y stock actual del almacén central.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">4</td>
+                                        <td>Selecciona el artículo e ingresa las unidades correspondientes.</td>
+                                        <td>Calcula de manera dinámica subtotales e importes finales de la venta.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">5</td>
+                                        <td>El cliente provee sus datos personales de identificación.</td>
+                                        <td>Registra o actualiza la ficha del cliente en el repositorio central.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">6</td>
+                                        <td>El vendedor confirma de forma definitiva la operación.</td>
+                                        <td>Inserta los registros en las entidades transaccionales correspondientes.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">7</td>
+                                        <td>El sistema procesa internamente el flujo lógico.</td>
+                                        <td>Disminuye automáticamente las existencias físicas del artículo vendido.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">8</td>
+                                        <td>El vendedor solicita la salida del documento físico/digital.</td>
+                                        <td>Genera el comprobante digital estructurado con la información de la compra.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">9</td>
+                                        <td>El cliente recibe la constancia de su transacción.</td>
+                                        <td>Finaliza exitosamente el ciclo y limpia la consola para el próximo registro.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="sec-3-2-3" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.2.3. Modelo Lógico de Datos (DER)</h4>
+                        <p class="text-justify">Para estructurar el almacenamiento de la distribuidora de muebles, se
+                            definieron relaciones con cardinalidades normalizadas 1:N que previenen redundancias y
+                            caídas en cascada:</p>
+                        <div class="row table-xs text-center g-2 mb-3">
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Rol (1) : (N) Usuario
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Usuario (1) : (N)
+                                    Venta</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Cliente (1) : (N)
+                                    Venta</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Venta (1) : (N)
+                                    Detalle_Venta</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Producto (1) : (N)
+                                    Detalle_Venta</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Proveedor (1) : (N)
+                                    Compra</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Compra (1) : (N)
+                                    Detalle_Compra</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Producto (1) : (N)
+                                    Detalle_Compra</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-2 border rounded bg-white font-monospace shadow-sm">Usuario (1) : (N)
+                                    Compra</div>
+                            </div>
+                        </div>
+                        <img src="img/clases.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                            style="max-width: 380px;" onerror="this.style.display='none';">
+                    </div>
+
+                    <div id="sec-3-2-4" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.2.4. Diccionario de Datos Detallado de
+                            MySQL</h4>
+
+                        <h6 class="fw-bold text-brown text-uppercase mt-2"><i class="fas fa-table me-2"></i>Tabla:
+                            Usuario</h6>
+                        <table class="table table-bordered table-xs table-striped mb-4">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tamaño</th>
+                                    <th>Tipo de Dato</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>id_usuario (PK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Identificador único autoincremental del usuario.</td>
+                                </tr>
+                                <tr>
+                                    <td>nombre</td>
+                                    <td>50</td>
+                                    <td>VARCHAR</td>
+                                    <td>Nombre de pila del operador del sistema.</td>
+                                </tr>
+                                <tr>
+                                    <td>apellido</td>
+                                    <td>50</td>
+                                    <td>VARCHAR</td>
+                                    <td>Apellido paterno y materno del usuario.</td>
+                                </tr>
+                                <tr>
+                                    <td>usuario</td>
+                                    <td>40</td>
+                                    <td>VARCHAR</td>
+                                    <td>Username único de acceso a la consola.</td>
+                                </tr>
+                                <tr>
+                                    <td>contraseña</td>
+                                    <td>255</td>
+                                    <td>VARCHAR</td>
+                                    <td>Contraseña de acceso con cifrado hash seguro.</td>
+                                </tr>
+                                <tr>
+                                    <td>correo</td>
+                                    <td>100</td>
+                                    <td>VARCHAR</td>
+                                    <td>Email electrónico del usuario institucional.</td>
+                                </tr>
+                                <tr>
+                                    <td>estado</td>
+                                    <td>1</td>
+                                    <td>BOOLEAN</td>
+                                    <td>Bandera de estado operativo: 1=Activo, 0=Inactivo.</td>
+                                </tr>
+                                <tr>
+                                    <td>fecha_registro</td>
+                                    <td>—</td>
+                                    <td>DATE</td>
+                                    <td>Día de alta del usuario en el sistema.</td>
+                                </tr>
+                                <tr>
+                                    <td><b>id_rol (FK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Llave foránea vinculada a la tabla de privilegios (Rol).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h6 class="fw-bold text-brown text-uppercase"><i class="fas fa-table me-2"></i>Tabla: Rol</h6>
+                        <table class="table table-bordered table-xs table-striped mb-4">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tamaño</th>
+                                    <th>Tipo de Dato</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>id_rol (PK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Identificador clave único del rol de usuario.</td>
+                                </tr>
+                                <tr>
+                                    <td>nombre_rol</td>
+                                    <td>30</td>
+                                    <td>VARCHAR</td>
+                                    <td>Nombre del perfil operativo (ej. Administrador, Vendedor).</td>
+                                </tr>
+                                <tr>
+                                    <td>descripcion</td>
+                                    <td>150</td>
+                                    <td>VARCHAR</td>
+                                    <td>Detalle explícito sobre permisos y accesos en el sistema.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h6 class="fw-bold text-brown text-uppercase"><i class="fas fa-table me-2"></i>Tabla: Cliente
+                        </h6>
+                        <table class="table table-bordered table-xs table-striped mb-4">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tamaño</th>
+                                    <th>Tipo de Dato</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>id_cliente (PK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Identificador único asignado al cliente.</td>
+                                </tr>
+                                <tr>
+                                    <td>nombre</td>
+                                    <td>50</td>
+                                    <td>VARCHAR</td>
+                                    <td>Nombres completos del comprador.</td>
+                                </tr>
+                                <tr>
+                                    <td>apellido</td>
+                                    <td>50</td>
+                                    <td>VARCHAR</td>
+                                    <td>Apellidos completos del cliente registrado.</td>
+                                </tr>
+                                <tr>
+                                    <td>telefono</td>
+                                    <td>20</td>
+                                    <td>VARCHAR</td>
+                                    <td>Número telefónico o celular de contacto.</td>
+                                </tr>
+                                <tr>
+                                    <td>direccion</td>
+                                    <td>120</td>
+                                    <td>VARCHAR</td>
+                                    <td>Dirección domiciliaria para envíos referenciales.</td>
+                                </tr>
+                                <tr>
+                                    <td>correo</td>
+                                    <td>100</td>
+                                    <td>VARCHAR</td>
+                                    <td>Correo electrónico del cliente.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h6 class="fw-bold text-brown text-uppercase"><i class="fas fa-table me-2"></i>Tabla: Producto
+                        </h6>
+                        <table class="table table-bordered table-xs table-striped mb-4">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tamaño</th>
+                                    <th>Tipo de Dato</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>id_producto (PK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Identificador clave del artículo mueble.</td>
+                                </tr>
+                                <tr>
+                                    <td>nombre_producto</td>
+                                    <td>80</td>
+                                    <td>VARCHAR</td>
+                                    <td>Denominación comercial del mueble (ej. Ropero de 3 cuerpos).</td>
+                                </tr>
+                                <tr>
+                                    <td>descripcion</td>
+                                    <td>255</td>
+                                    <td>VARCHAR</td>
+                                    <td>Especificaciones técnicas (material, madera, color).</td>
+                                </tr>
+                                <tr>
+                                    <td>categoria</td>
+                                    <td>50</td>
+                                    <td>VARCHAR</td>
+                                    <td>Clasificación del mueble (Cocina, Dormitorio, Oficina).</td>
+                                </tr>
+                                <tr>
+                                    <td>precio</td>
+                                    <td>10,2</td>
+                                    <td>DECIMAL</td>
+                                    <td>Precio unitario de venta al público en general.</td>
+                                </tr>
+                                <tr>
+                                    <td>stock</td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Unidades reales remanentes físicas en inventario.</td>
+                                </tr>
+                                <tr>
+                                    <td>estado</td>
+                                    <td>20</td>
+                                    <td>VARCHAR</td>
+                                    <td>Etiqueta de disponibilidad (Disponible / Agotado).</td>
+                                </tr>
+                                <tr>
+                                    <td>fecha_registro</td>
+                                    <td>—</td>
+                                    <td>DATE</td>
+                                    <td>Fecha de inserción del mueble al catálogo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h6 class="fw-bold text-brown text-uppercase"><i class="fas fa-table me-2"></i>Tabla: Venta</h6>
+                        <table class="table table-bordered table-xs table-striped mb-4">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tamaño</th>
+                                    <th>Tipo de Dato</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>id_venta (PK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Número de folio único de la transacción de venta.</td>
+                                </tr>
+                                <tr>
+                                    <td>fecha_venta</td>
+                                    <td>—</td>
+                                    <td>DATETIME</td>
+                                    <td>Estampa de tiempo (fecha y hora exacta) de la compra.</td>
+                                </tr>
+                                <tr>
+                                    <td>total_venta</td>
+                                    <td>10,2</td>
+                                    <td>DECIMAL</td>
+                                    <td>Monto acumulado total pagado por el cliente.</td>
+                                </tr>
+                                <tr>
+                                    <td>metodo_pago</td>
+                                    <td>30</td>
+                                    <td>VARCHAR</td>
+                                    <td>Modalidad del abono (Efectivo, Transferencia, QR).</td>
+                                </tr>
+                                <tr>
+                                    <td><b>id_cliente (FK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Asociación del cliente receptor de la venta.</td>
+                                </tr>
+                                <tr>
+                                    <td><b>id_usuario (FK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Asociación del vendedor responsable de procesar la caja.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h6 class="fw-bold text-brown text-uppercase"><i class="fas fa-table me-2"></i>Tabla:
+                            Detalle_Venta</h6>
+                        <table class="table table-bordered table-xs table-striped mb-4">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tamaño</th>
+                                    <th>Tipo de Dato</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>id_detalle_venta (PK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Identificador único del renglón de venta.</td>
+                                </tr>
+                                <tr>
+                                    <td>cantidad</td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Unidades vendidas del artículo en esa fila.</td>
+                                </tr>
+                                <tr>
+                                    <td>precio_unitario</td>
+                                    <td>10,2</td>
+                                    <td>DECIMAL</td>
+                                    <td>Precio congelado al momento del registro transaccional.</td>
+                                </tr>
+                                <tr>
+                                    <td>subtotal</td>
+                                    <td>10,2</td>
+                                    <td>DECIMAL</td>
+                                    <td>Cálculo calculado (cantidad multiplicado por precio).</td>
+                                </tr>
+                                <tr>
+                                    <td><b>id_venta (FK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Clave contenedora de la cabecera de la venta.</td>
+                                </tr>
+                                <tr>
+                                    <td><b>id_producto (FK)</b></td>
+                                    <td>11</td>
+                                    <td>INT</td>
+                                    <td>Clave del mueble vendido para decremento de stock.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h6 class="fw-bold text-brown text-uppercase"><i class="fas fa-table me-2"></i>Tablas del Módulo
+                            de Abastecimiento</h6>
+                        <p class="text-muted table-xs">Las entidades complementarias de la base de datos de <b>"S &
+                                E"</b> operan bajo los mismos estándares normalizados:</p>
+                        <ul>
+                            <li class="table-xs"><b>Proveedor:</b> Almacena <code>id_proveedor (PK)</code>,
+                                <code>nombre_proveedor (VARCHAR 80)</code>, teléfono, dirección y correo electrónico
+                                institucional.
+                            </li>
+                            <li class="table-xs"><b>Compra:</b> Registra la adquisición de lotes mediante
+                                <code>id_compra (PK)</code>, <code>fecha_compra (DATETIME)</code>,
+                                <code>total_compra (DECIMAL 10,2)</code> vinculando al <code>id_proveedor (FK)</code> y
+                                al administrador supervisor <code>id_usuario (FK)</code>.
+                            </li>
+                            <li class="table-xs"><b>Detalle_Compra:</b> Controla de forma granular los ingresos físicos
+                                de muebles por renglón guardando <code>cantidad (INT)</code>,
+                                <code>costo_unitario (DECIMAL 10,2)</code> y subtotales asociados a sus cabeceras y
+                                productos correspondientes.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="sec-3-3-1" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.3.1. Arquitectura de Tres Capas de la
+                            Distribuidora</h4>
+                        <p class="text-justify">El sistema web se estructura de forma desacoplada para aislar fallas
+                            operativas y agilizar las actualizaciones de mantenimiento:</p>
+
+                        <div class="p-3 bg-light rounded border-start border-secondary border-3 mb-2">
+                            <strong>1. Capa de Presentación (Frontend - Interfaz de Usuario):</strong>
+                            <p class="mb-0 text-muted small">Representa la interfaz visible del operador. Construida con
+                                <b>HTML5</b>, estilos fluidos en <b>CSS3/Bootstrap 5</b> para adaptabilidad móvil y
+                                reactividad fluida controlada por componentes dinámicos en <b>Vue.js</b>.
+                            </p>
+                        </div>
+
+                        <div class="p-3 bg-light rounded border-start border-warning border-3 mb-2">
+                            <strong>2. Capa de Lógica de Negocio (Backend - Núcleo del Sistema):</strong>
+                            <p class="mb-0 text-muted small">Es el motor del sistema. Desarrollado en <b>PHP 8.x</b>
+                                encapsulado bajo el Framework empresarial <b>Laravel</b>. Gestiona controladores de
+                                ventas, disparadores de cálculo de existencias mínimas y validaciones estrictas de roles
+                                de usuario en sesión.</p>
+                        </div>
+
+                        <div class="p-3 bg-light rounded border-start border-dark border-3 mb-2">
+                            <strong>3. Capa de Almacenamiento de Datos (Persistencia):</strong>
+                            <p class="mb-0 text-muted small">Garantiza el resguardo seguro y la consistencia atómica de
+                                la información. Operado mediante el motor relacional indexado <b>MySQL</b>, manteniendo
+                                las restricciones de llaves foráneas e integridad atómica.</p>
+                        </div>
+
+                        <img src="img/capas.JPG" alt="Logo Universidad Franz Tamayo" class="project-img mb-3"
+                            style="max-width: 380px;" onerror="this.style.display='none';">
+                    </div>
+
+                    <div id="sec-3-3-2" class="card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                        <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.3.2. Prototipos UX/UI y Wireframes del
+                            Sistema Web</h4>
+                        <p class="text-justify text-muted small">Esquemas gráficos preliminares diseñados para validar
+                            el flujo del usuario en pantallas de alta interacción operativa:</p>
+
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <div class="placeholder-image-box py-3">
+                                    <i class="fas fa-th fa-2x mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase">[PANTALLA: INVENTARIO DE PRODUCTOS - CATÁLOGO
+                                        DE MUEBLES]</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="placeholder-image-box py-3">
+                                    <i class="fas fa-cash-register fa-2x mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase">[PANTALLA: REGISTRO DE VENTA - TERMINAL DE
+                                        VENTAS POS]</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <div class="placeholder-image-box py-3">
+                                    <i class="fas fa-boxes fa-2x mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase">[PANTALLA: GESTIÓN DE COMPRAS Y
+                                        PROVEEDORES]</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="placeholder-image-box py-3">
+                                    <i class="fas fa-chart-pie fa-2x mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase">[PANTALLA: DASHBOARD DE REPORTES
+                                        ADMINISTRATIVOS ESTADÍSTICOS]</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <div class="placeholder-image-box py-2">
+                                    <i class="fas fa-user-shield mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase" style="font-size:0.75rem;">[FORMULARIO:
+                                        REGISTRAR USUARIO Y ROL]</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="placeholder-image-box py-2">
+                                    <i class="fas fa-user-tag mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase" style="font-size:0.75rem;">[FORMULARIO:
+                                        REGISTRAR CLIENTE]</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="placeholder-image-box py-2">
+                                    <i class="fas fa-truck-loading mb-1"></i><br>
+                                    <small class="fw-bold text-uppercase" style="font-size:0.75rem;">[FORMULARIO:
+                                        REGISTRAR PROVEEDOR]</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="sect-rtm" class="content-section card card-content-report p-4 mb-4 section-anchor shadow-sm">
+                    <h4 class="fw-bold text-dark border-bottom pb-2 mb-3">3.1.3. Matriz de Trazabilidad de
+                        Requisitos (RTM)</h4>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-xs">
+                            <thead class="table-dark text-center">
+                                <tr style="width: 25%;">
+                                    <th>Objetivo Específico</th>
+                                    <th>Req. Funcional</th>
+                                    <th>Caso de Uso</th>
+                                    <th>Entidad DER</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="4" class="align-middle fw-bold bg-light">Automatizar el registro y
+                                        control del inventario en tiempo real, integrando ventas físicas y la tienda
+                                        online.</td>
+                                    <td>RF-01: Registrar nuevos productos</td>
+                                    <td>Registrar producto</td>
+                                    <td>Producto</td>
+                                </tr>
+                                <tr>
+                                    <td>RF-02: Actualizar información</td>
+                                    <td>Actualizar producto</td>
+                                    <td>Producto</td>
+                                </tr>
+                                <tr>
+                                    <td>RF-03: Consultar stock disponible</td>
+                                    <td>Consultar inventario</td>
+                                    <td>Producto</td>
+                                </tr>
+                                <tr>
+                                    <td>RF-04: Sincronizar ventas e inventario</td>
+                                    <td>Gestionar ventas e inventario</td>
+                                    <td>Venta, Detalle_Venta, Producto</td>
+                                </tr>
+                                <tr>
+                                    <td class="align-middle fw-bold bg-light">Interfaz intuitiva en menos de tres
+                                        pasos.</td>
+                                    <td>RF-05: Generar comprobantes digitales</td>
+                                    <td>Generar comprobante</td>
+                                    <td>Venta, Cliente</td>
+                                </tr>
+                                <tr>
+                                    <td class="align-middle fw-bold bg-light">Diseño responsive adaptativo.</td>
+                                    <td>RF-09: Acceso seguro autenticado</td>
+                                    <td>Iniciar sesión</td>
+                                    <td>Usuario, Rol</td>
+                                </tr>
+                                <tr>
+                                    <td class="align-middle fw-bold bg-light">Automatizar reportes para toma de
+                                        decisiones.</td>
+                                    <td>RF-08: Generación automática de reportes</td>
+                                    <td>Generar reportes</td>
+                                    <td>Venta, Compra, Producto</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle fw-bold bg-light">Reducir errores humanos y
+                                        validar datos con proveedores.</td>
+                                    <td>RF-06: Registrar compras a proveedores</td>
+                                    <td>Registrar compra</td>
+                                    <td>Compra, Detalle_Compra, Proveedor</td>
+                                </tr>
+                                <tr>
+                                    <td>RF-07: Administrar proveedores</td>
+                                    <td>Gestionar proveedores</td>
+                                    <td>Proveedor</td>
+                                </tr>
+                                <tr>
+                                    <td class="align-middle fw-bold bg-light">Garantizar seguridad por roles.</td>
+                                    <td>RF-10: Control de permisos por roles</td>
+                                    <td>Gestionar roles de usuario</td>
+                                    <td>Usuario, Rol</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="sect-biblio" class="content-section">
+                    <div class="card card-content-report p-4 mb-4 shadow-sm"
+                        style="border-left: 4px solid var(--color-primario);">
+                        <h4 class="fw-bold border-bottom pb-2 mb-3" style="color: var(--color-primario);"><i
+                                class="fas fa-bookmark me-2"></i> Bibliografía (Normas APA Sexta/Séptima Edición)</h4>
+                        <ul class="list-group list-group-flush small lh-lg">
+                            <li class="list-group-item border-0 px-0">Atlassian. (2026). <em>MoSCoW Prioritization
+                                    Method: Agile Project Management</em>. Recuperado de
+                                https://www.atlassian.com/agile/project-management/prioritization-moscow.</li>
+                            <li class="list-group-item border-0 px-0">Bootstrap Contributors. (2026). <em>Bootstrap 5
+                                    Documentation v5.0 Getting Started</em>. Recuperado de
+                                https://getbootstrap.com/docs/5.0/getting-started/introduction/.</li>
+                            <li class="list-group-item border-0 px-0">Laravel Contributors. (2026, February 15).
+                                <em>Laravel Documentation - The PHP Framework for Web Artisans</em>. Recuperado de
+                                https://laravel.com/docs.
+                            </li>
+                            <li class="list-group-item border-0 px-0">Lucid Software Inc. (2026). <em>Lucidchart:
+                                    herramienta colaborativa para diagramas UML, DER y arquitectura de sistemas</em>.
+                                https://www.lucidchart.com/pages/es.</li>
+                            <li class="list-group-item border-0 px-0">MySQL Documentation Team. (2026, January 10).
+                                <em>MySQL 8.0 Reference Manual</em>. Oracle Corporation.
+                                https://dev.mysql.com/doc/refman/8.0/en/.
+                            </li>
+                            <li class="list-group-item border-0 px-0">PHP Group. (2026, March 20). <em>PHP: Hypertext
+                                    Preprocessor Manual</em>. PHP.net. https://www.php.net/manual/es/.</li>
+                            <li class="list-group-item border-0 px-0">PlantUML. (2026). <em>PlantUML Language Reference
+                                    Guide: Uml diagrams from textual description</em>. https://plantuml.com/es/.</li>
+                            <li class="list-group-item border-0 px-0">Pressman, R. S. (2010). <em>Ingeniería de
+                                    software: un enfoque práctico</em> (7a ed.). McGraw-Hill Interamericana.</li>
+                            <li class="list-group-item border-0 px-0">Schwaber, K., & Beedle, M. (2002). <em>Agile
+                                    Software Development with Scrum</em>. Prentice Hall.</li>
+                            <li class="list-group-item border-0 px-0">Silberschatz, A., Korth, H. F., & Sudarshan, S.
+                                (2006). <em>Fundamentos de bases de datos</em> (5a ed.). McGraw-Hill.</li>
+                            <li class="list-group-item border-0 px-0">Sommerville, I. (2011). <em>Ingeniería de
+                                    software</em> (9a ed.). Addison-Wesley.</li>
+                            <li class="list-group-item border-0 px-0">Vue.js Community. (2026, March 1). <em>Vue.js -
+                                    The Progressive JavaScript Framework Guide</em>. Vuejs.org.
+                                https://vuejs.org/guide/introduction.html.</li>
+                            <li class="list-group-item border-0 px-0">Wikipedia contributors. (2026, March 13).
+                                <em>Software engineering and architectural design principles</em>. Wikipedia.
+                                https://en.wikipedia.org/wiki/Software_engineering.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // CONTROLADOR DE NAVEGACIÓN DINÁMICA SINGLE PAGE APPLICATION (SPA)
+        function showSection(sectionId) {
+            // 1. Ocultar absolutamente todas las secciones de contenido (.content-section)
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+
+            // 2. Mostrar la sección que corresponda al ID solicitado
+            const selectedSect = document.getElementById('sect-' + sectionId);
+            const selectedOpc = document.getElementById('op-' + sectionId);
+            if (selectedSect) {
+                selectedSect.classList.add('active-section');
+            }
+            if (selectedOpc) {
+                selectedOpc.classList.add('active-section');
+            }
+
+            // 3. Limpiar las clases visuales de activación de todos los botones
+            const links = document.querySelectorAll('.nav-adminlte-link, .navbar-custom .nav-link');
+            links.forEach(l => {
+                l.classList.remove('active-btn', 'active');
+            });
+
+            // 4. Activar visualmente el botón seleccionado en el menú superior (si existe)
+            const topButton = document.getElementById('btn-' + sectionId);
+            if (topButton) topButton.classList.add('active-btn');
+
+            // 5. Activar visualmente el botón seleccionado en el menú lateral AdminLTE
+            const sideButton = document.getElementById('side-' + sectionId);
+            if (sideButton) sideButton.classList.add('active-btn');
+
+            // 6. Colapsar el menú móvil de Bootstrap automáticamente tras la selección
+            const navbarCollapse = document.getElementById('topNavbar');
+            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                bootstrap.Collapse.getInstance(navbarCollapse).hide();
+            }
+        }
+
+        // Inicializar mostrando la Portada al cargar por primera vez
+        document.addEventListener('DOMContentLoaded', function () {
+            showSection('portada');
+        });
+    </script>
+</body>
+
+</html>
